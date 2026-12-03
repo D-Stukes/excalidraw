@@ -2101,4 +2101,19 @@ describe("Test Transform", () => {
     wrapTextSpy.mockRestore();
     measureTextSpy.mockRestore();
   });
+
+  it("should keep a width or height of 0 on lines and arrows", () => {
+    const [verticalArrow, verticalLine] = convertToExcalidrawElements(
+      [
+        { type: "arrow", x: 80, y: 62, width: 0, height: 136 },
+        { type: "line", x: 200, y: 62, width: 0, height: 80 },
+      ] as ExcalidrawElementSkeleton[],
+      opts,
+    ) as unknown as ExcalidrawArrowElement[];
+
+    expect(verticalArrow.width).toBe(0);
+    expect(verticalArrow.points).toEqual([pointFrom(0, 0), pointFrom(0, 136)]);
+    expect(verticalLine.width).toBe(0);
+    expect(verticalLine.points).toEqual([pointFrom(0, 0), pointFrom(0, 80)]);
+  });
 });
